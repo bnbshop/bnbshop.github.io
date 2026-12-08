@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B&amp;B Bikeshop – kola na prodej</title>
 <meta name="description" content="B&B Bikeshop – Boichuk Bikes. Aktuální nabídka kol na prodej, kola na objednávku a novinky e-mailem.">
-<link rel="icon" href="images/logo-mark.png">
+<link rel="icon" href="images/logo-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(244,243,240,.94);backdro
 @media(max-width:700px){.nav .l{display:none}}
 </style>
 <header><nav class="nav">
-  <img src="images/logo-mark.png" alt="">
+  <img src="images/logo-mark.webp" alt="">
   <div class="brand"><span>B&amp;B</span> BIKESHOP</div>
   <a class="l" href="#nabidka">Nabídka</a><a class="l" href="#objednavka">Kolo na objednávku</a><a class="l" href="#novinky">Novinky</a><a class="l" href="#kontakt">Kontakt</a>
 </nav></header>
@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(244,243,240,.94);backdro
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBox img{max-width:380px}}
 </style>
 <section class="hero band"><div class="wrap hgrid">
-  <div class="logoBox"><img src="images/logo.png" alt="B&amp;B Bikeshop logo"></div>
+  <div class="logoBox"><img src="images/logo.webp" alt="B&amp;B Bikeshop logo"></div>
   <div>
     <h1>Kola, která máme skladem. <em>A ta ostatní vám seženeme.</em></h1>
     <p class="lead">Prodej horských, silničních, gravel, městských i dětských kol. Když v nabídce nenajdete svůj model, napište nám, co hledáte – kolo vám najdeme na objednávku.</p>
@@ -184,7 +184,7 @@ dialog::backdrop{background:rgba(20,22,24,.6)}
 <script>
 {
 const EMAIL='bnbcorpcz@gmail.com';
-const ENDPOINT='https://formsubmit.co/ajax/'+EMAIL;
+const ENDPOINT='https://api.web3forms.com/submit';const KEY='bf0f0235-7376-491d-9655-ac2ed4cf2088';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kc=n=>Number(n).toLocaleString('cs-CZ')+' Kč';
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -211,13 +211,13 @@ async function send(form,subject,extra={}){
   const msg=form.querySelector('.msg'),btn=form.querySelector('button[type=submit]');
   msg.className='msg';msg.textContent='';
   for(const el of form.querySelectorAll('[required]')){if(!el.value.trim()||(el.type==='email'&&!el.checkValidity())){msg.className='msg err';msg.textContent='Vyplňte prosím povinná pole.';el.focus();return false;}}
-  const data={_subject:subject,_template:'table',_captcha:'false',...extra};
+  const data={access_key:KEY,subject:subject,from_name:'B&B Bikeshop web',...extra};
   for(const el of form.elements)if(el.name)data[el.name]=el.value.trim();
   btn.disabled=true;
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    if(!r.ok||!j.success)throw 0;
     msg.className='msg ok';msg.textContent='Děkujeme! Zpráva byla odeslána, brzy se vám ozveme.';form.reset();return true;
   }catch{msg.className='msg err';msg.textContent='Odeslání se nepovedlo. Napište nám prosím na '+EMAIL+' nebo volejte +420 606 273 253.';return false;}
   finally{btn.disabled=false;}
