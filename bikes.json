@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "kmxf10pzw",
+    "name": "Test",
+    "type": "Horské",
+    "price": 1234,
+    "status": "skladem",
+    "size": "l",
+    "wheel": "27.5",
+    "year": 2022,
+    "condition": "Velmi dobrý",
+    "desc": ""
+  }
+]
